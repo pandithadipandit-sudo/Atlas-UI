@@ -1,0 +1,180 @@
+/* Card Base Styles */
+.atlas-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 0.5rem;
+  background-color: white;
+  transition: all 0.2s ease-in-out;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Variant Styles */
+.atlas-card--elevated {
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+}
+
+.atlas-card--elevated:hover.atlas-card--interactive {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.atlas-card--outlined {
+  border: 1px solid #e5e7eb;
+  box-shadow: none;
+}
+
+.atlas-card--outlined:hover.atlas-card--interactive {
+  border-color: #d1d5db;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+.atlas-card--filled {
+  background-color: #f9fafb;
+  box-shadow: none;
+}
+
+.atlas-card--filled:hover.atlas-card--interactive {
+  background-color: #f3f4f6;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+/* Interactive State */
+.atlas-card--interactive {
+  cursor: pointer;
+  user-select: none;
+}
+
+.atlas-card--interactive:active {
+  transform: translateY(0);
+}
+
+/* Padding Variants */
+.atlas-card--padding-none {
+  padding: 0;
+}
+
+.atlas-card--padding-small {
+  padding: 0.75rem;
+}
+
+.atlas-card--padding-medium {
+  padding: 1.25rem;
+}
+
+.atlas-card--padding-large {
+  padding: 1.5rem;
+}
+
+/* When using compound components, override padding */
+.atlas-card--padding-none > .atlas-card__header,
+.atlas-card--padding-none > .atlas-card__body,
+.atlas-card--padding-none > .atlas-card__footer {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Card Header */
+.atlas-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem;
+  padding-bottom: 0.75rem;
+}
+
+.atlas-card__header:not(:first-child) {
+  padding-top: 0.75rem;
+}
+
+.atlas-card__header:last-child {
+  padding-bottom: 1.25rem;
+}
+
+/* When card has no padding, add padding to header */
+.atlas-card--padding-none .atlas-card__header {
+  padding: 1.25rem;
+  padding-bottom: 0.75rem;
+}
+
+/* Card Body */
+.atlas-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.25rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.atlas-card__body:first-child {
+  padding-top: 1.25rem;
+}
+
+.atlas-card__body:last-child {
+  padding-bottom: 1.25rem;
+}
+
+/* When card has no padding, add padding to body */
+.atlas-card--padding-none .atlas-card__body {
+  padding: 1.25rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.atlas-card--padding-none .atlas-card__body:first-child {
+  padding-top: 1.25rem;
+}
+
+.atlas-card--padding-none .atlas-card__body:last-child {
+  padding-bottom: 1.25rem;
+}
+
+/* Card Footer */
+.atlas-card__footer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #f3f4f6;
+}
+
+.atlas-card__footer:first-child {
+  border-top: none;
+  padding-top: 1.25rem;
+}
+
+/* When card has no padding, add padding to footer */
+.atlas-card--padding-none .atlas-card__footer {
+  padding: 1.25rem;
+  padding-top: 0.75rem;
+}
+
+/* Typography defaults for card content */
+.atlas-card__header h1,
+.atlas-card__header h2,
+.atlas-card__header h3,
+.atlas-card__header h4,
+.atlas-card__header h5,
+.atlas-card__header h6 {
+  margin: 0;
+  font-weight: 600;
+  color: #111827;
+}
+
+.atlas-card__body p {
+  margin: 0;
+  color: #6b7280;
+  line-height: 1.5;
+}
+
+.atlas-card__body p + p {
+  margin-top: 0.75rem;
+}
+
+/* Focus styles for accessibility when interactive */
+.atlas-card--interactive:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
